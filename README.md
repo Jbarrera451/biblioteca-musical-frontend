@@ -59,6 +59,3 @@ src/
 └── utils/
 ```
 
-## Estado del proyecto
-
-En desarrollo. Fase actual: planificación y preparación.
