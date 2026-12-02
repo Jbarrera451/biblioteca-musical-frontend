@@ -5,7 +5,11 @@ import { hoyEcuador } from '../utils/fechas'
 // GET /reportes/:tipo?formato=json&desde&hasta
 // -> { tipo, titulo, filtros, resumen, secciones, generado }. desde/hasta (AAAA-MM-DD) solo aplican a préstamos e interpretaciones.
 export const obtenerReporte = async (tipo, { desde, hasta } = {}, signal) => {
-  const { data } = await api.get(`/reportes/${tipo}`, { params: sinVacios({ formato: 'json', desde, hasta }), signal })
+  const { data } = await api.get(`/reportes/${tipo}`, {
+    params: sinVacios({ formato: 'json', desde, hasta }),
+    signal,
+    timeout: 120000, // el reporte completo puede tardar más que una consulta normal (p. ej. si el servidor estaba dormido)
+  })
   return data
 }
 
